@@ -7,11 +7,13 @@ export default function ProductCard({
         <article className="product-card">
 
             {product.image_url ? (
+                <a href={product.product_url} target="_blank" rel="noopener noreferrer">
                 <img
                     src={product.image_url}
                     alt={product.name}
                     loading="lazy"
                 />
+                </a>
             ) : (
                 <div className="image-placeholder">
                     No Image

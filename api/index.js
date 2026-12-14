@@ -115,7 +115,8 @@ const allowedFields = [
     'stock_quantity',
     'category',
     'image_url',
-    'is_active'
+    'is_active',
+    'product_url'
 ];
 
 function getProductFields(body) {
@@ -185,6 +186,18 @@ function validateProduct(product, creating = false) {
             }
         } catch {
             return 'Image URL is invalid';
+        }
+    }
+
+    if (product.product_url) {
+        try {
+            const url = new URL(product.product_url);
+
+            if (!['http:', 'https:'].includes(url.protocol)) {
+                return 'Product URL must use HTTP or HTTPS';
+            }
+        } catch {
+            return 'Product URL is invalid';
         }
     }
 

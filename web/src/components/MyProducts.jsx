@@ -242,6 +242,16 @@ export default function MyProducts({ session }) {
                     onChange={handleChange}
                 />
 
+                <label>Product URL</label>
+
+                <input
+                    type="url"
+                    name="product_url"
+                    value={form.product_url || ""}
+                    onChange={handleChange}
+                    placeholder="https://..."
+                />
+
                 <label className="checkbox-label">
 
                     <input
